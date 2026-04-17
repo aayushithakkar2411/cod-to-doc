@@ -1,0 +1,82 @@
+# Code-to-Doc
+
+Code-to-Doc is an automated Python pipeline that analyzes a repository and generates structured technical documentation with optional comment/docstring injection.
+
+It runs in phases:
+
+1. Repository cloning and file inventory
+2. AST and architecture analysis
+3. Module-level documentation generation
+4. Function-level documentation generation
+5. README generation
+6. QA and validation
+7. Comment/docstring injection into source files
+
+## Project Structure
+
+- `phase1.py` to `phase6.py`: phase implementations
+- `run_pipeline.py`: orchestrates full pipeline execution
+- `inject_comments.py`: writes generated comments/docstrings back to code
+- `requirements.txt`: Python dependencies
+- `output/`: generated reports and documentation artifacts
+- `cloned_repo/`: cloned target repository for analysis
+
+## Tech Stack
+
+- Language: Python 3.10+
+- Orchestration and workflow: custom phase-based pipeline (`phase1.py` to `phase6.py`)
+- LLM integration: Groq API (`groq` Python SDK)
+- LLM app framework: LangChain (`langchain`, `langchain-core`, `langchain-groq`)
+- Graph/workflow framework: LangGraph
+- Static analysis and graphing: Python AST + NetworkX
+- Repository and file operations: GitPython, standard Python filesystem utilities
+- Config and developer tooling: `python-dotenv`, `rich`, `pydantic`
+
+## Requirements
+
+- Python 3.10+
+- Git installed and available in PATH
+- Groq API key for LLM-powered phases
+
+## Setup
+
+```bash
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+## Environment Variables
+
+Create a `.env` file (or set variables in your shell):
+
+```env
+GROQ_API_KEY=your_groq_api_key
+GITHUB_TOKEN=optional_github_token
+```
+
+## Usage
+
+Run with a repository URL:
+
+```bash
+python run_pipeline.py https://github.com/<owner>/<repo>
+```
+
+Or run and provide the URL interactively:
+
+```bash
+python run_pipeline.py
+```
+
+## Outputs
+
+After a successful run, generated artifacts are saved under `output/`, including:
+
+- `analysis_results.json`
+- module/function documentation reports
+- QA reports
+- injected-code output reports
+
+Documentation injection is applied directly to source files inside `cloned_repo/` (the analyzed target repository). In many cases, backup copies (for example, `*.bak`) are also created before modifications.
+
